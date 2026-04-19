@@ -20,9 +20,9 @@ function TiltCard({ children, className = "", style = {} }) {
     const rect = el.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
-    const rx = (y - 0.5) * -10;
-    const ry = (x - 0.5) * 10;
-    el.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+    const rx = (y - 0.5) * -6;
+    const ry = (x - 0.5) * 6;
+    el.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.015,1.015,1.015)`;
   }, []);
   const onLeave = useCallback((e) => {
     e.currentTarget.style.transform = "";
@@ -45,13 +45,13 @@ function ChartTip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
   return (
     <div
-      className="glass px-4 py-3 text-sm"
-      style={{ border: "1px solid rgba(124,58,237,0.3)" }}
+      className="bg-white px-4 py-3 text-sm shadow-lg"
+      style={{ border: "1px solid #e2e8f0" }}
     >
-      <p className="text-slate-400 mb-1 text-xs">{label}</p>
-      <p className="text-violet-300 font-bold">
+      <p className="text-slate-500 mb-1 text-xs">{label}</p>
+      <p className="text-violet-700 font-bold">
         {payload[0].value}{" "}
-        <span className="text-slate-500 font-normal">DMs</span>
+        <span className="text-slate-400 font-normal">DMs</span>
       </p>
     </div>
   );
@@ -61,28 +61,28 @@ function ChartTip({ active, payload, label }) {
 function StatCard({ label, value, icon, accent, sub }) {
   const colors = {
     violet: {
-      bg: "rgba(124,58,237,0.12)",
-      border: "rgba(124,58,237,0.25)",
-      text: "#a78bfa",
-      glow: "rgba(124,58,237,0.2)",
+      bg: "#ede9fe",
+      border: "#ddd6fe",
+      text: "#6d28d9",
+      glow: "rgba(124,58,237,0.10)",
     },
     cyan: {
-      bg: "rgba(6,182,212,0.12)",
-      border: "rgba(6,182,212,0.25)",
-      text: "#67e8f9",
-      glow: "rgba(6,182,212,0.2)",
+      bg: "#e0f2fe",
+      border: "#bae6fd",
+      text: "#0369a1",
+      glow: "rgba(6,182,212,0.10)",
     },
     indigo: {
-      bg: "rgba(99,102,241,0.12)",
-      border: "rgba(99,102,241,0.25)",
-      text: "#a5b4fc",
-      glow: "rgba(99,102,241,0.2)",
+      bg: "#eef2ff",
+      border: "#c7d2fe",
+      text: "#4338ca",
+      glow: "rgba(99,102,241,0.10)",
     },
     emerald: {
-      bg: "rgba(16,185,129,0.12)",
-      border: "rgba(16,185,129,0.25)",
-      text: "#6ee7b7",
-      glow: "rgba(16,185,129,0.2)",
+      bg: "#d1fae5",
+      border: "#a7f3d0",
+      text: "#065f46",
+      glow: "rgba(16,185,129,0.10)",
     },
   };
   const c = colors[accent] || colors.violet;
@@ -96,7 +96,7 @@ function StatCard({ label, value, icon, accent, sub }) {
           >
             {icon}
           </div>
-          <span className="text-[10px] text-slate-600 tracking-widest uppercase">
+          <span className="text-[10px] text-slate-400 tracking-widest uppercase">
             {sub}
           </span>
         </div>
@@ -164,8 +164,8 @@ function Overview({ stats, daily, hourly }) {
           <div className="p-6">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="font-semibold text-slate-200">DMs Per Day</h3>
-                <p className="text-slate-600 text-xs mt-0.5">Last 30 days</p>
+                <h3 className="font-semibold text-slate-700">DMs Per Day</h3>
+                <p className="text-slate-400 text-xs mt-0.5">Last 30 days</p>
               </div>
               <div className="w-2 h-2 rounded-full bg-violet-400 animate-pulse-glow" />
             </div>
@@ -175,19 +175,16 @@ function Overview({ stats, daily, hourly }) {
                 margin={{ top: 4, right: 4, left: -20, bottom: 0 }}
               >
                 {gradDefs}
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="rgba(255,255,255,0.04)"
-                />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis
                   dataKey="date"
-                  tick={{ fill: "#475569", fontSize: 10 }}
+                  tick={{ fill: "#94a3b8", fontSize: 10 }}
                   tickLine={false}
                   axisLine={false}
                   interval="preserveStartEnd"
                 />
                 <YAxis
-                  tick={{ fill: "#475569", fontSize: 10 }}
+                  tick={{ fill: "#94a3b8", fontSize: 10 }}
                   tickLine={false}
                   axisLine={false}
                 />
@@ -211,10 +208,10 @@ function Overview({ stats, daily, hourly }) {
           <div className="p-6">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="font-semibold text-slate-200">
+                <h3 className="font-semibold text-slate-700">
                   Hourly Activity
                 </h3>
-                <p className="text-slate-600 text-xs mt-0.5">
+                <p className="text-slate-400 text-xs mt-0.5">
                   Last 24 hours (UTC)
                 </p>
               </div>
@@ -227,18 +224,18 @@ function Overview({ stats, daily, hourly }) {
               >
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="rgba(255,255,255,0.04)"
+                  stroke="#e2e8f0"
                   vertical={false}
                 />
                 <XAxis
                   dataKey="hour"
-                  tick={{ fill: "#475569", fontSize: 9 }}
+                  tick={{ fill: "#94a3b8", fontSize: 9 }}
                   tickLine={false}
                   axisLine={false}
                   interval={2}
                 />
                 <YAxis
-                  tick={{ fill: "#475569", fontSize: 10 }}
+                  tick={{ fill: "#94a3b8", fontSize: 10 }}
                   tickLine={false}
                   axisLine={false}
                 />
@@ -312,10 +309,10 @@ function Messages({ messages, setMessages }) {
   ];
 
   const accentMap = {
-    violet: { border: "rgba(124,58,237,0.4)", label: "#a78bfa" },
-    cyan: { border: "rgba(6,182,212,0.4)", label: "#67e8f9" },
-    indigo: { border: "rgba(99,102,241,0.4)", label: "#a5b4fc" },
-    slate: { border: "rgba(100,116,139,0.3)", label: "#94a3b8" },
+    violet: { border: "#ddd6fe", label: "#6d28d9" },
+    cyan: { border: "#bae6fd", label: "#0369a1" },
+    indigo: { border: "#c7d2fe", label: "#4338ca" },
+    slate: { border: "#e2e8f0", label: "#64748b" },
   };
 
   if (!messages)
@@ -347,14 +344,14 @@ function Messages({ messages, setMessages }) {
     <div className="space-y-6">
       {/* Info banner */}
       <div
-        className="glass px-5 py-4 flex items-center gap-3"
+        className="px-5 py-4 flex items-center gap-3"
         style={{
-          border: "1px solid rgba(6,182,212,0.2)",
-          background: "rgba(6,182,212,0.05)",
+          border: "1px solid #bae6fd",
+          background: "#e0f2fe",
         }}
       >
         <svg
-          className="w-4 h-4 text-cyan-400 shrink-0"
+          className="w-4 h-4 text-cyan-600 shrink-0"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -364,9 +361,11 @@ function Messages({ messages, setMessages }) {
             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
           />
         </svg>
-        <p className="text-cyan-300 text-xs">
+        <p className="text-cyan-900 text-xs">
           Use{" "}
-          <code className="font-mono bg-white/10 px-1 py-0.5">{"{name}"}</code>{" "}
+          <code className="font-mono bg-cyan-100 text-cyan-700 px-1 py-0.5">
+            {"{name}"}
+          </code>{" "}
           as a placeholder — it will be replaced with the user's first name
           automatically.
         </p>
@@ -393,13 +392,13 @@ function Messages({ messages, setMessages }) {
                   {(messages[f.key] || "").length} chars
                 </span>
               </div>
-              <p className="text-slate-600 text-[11px]">{f.note}</p>
+              <p className="text-slate-400 text-[11px]">{f.note}</p>
               <textarea
                 rows={4}
                 value={messages[f.key] || ""}
                 onChange={(e) => update(f.key, e.target.value)}
                 placeholder={`Enter ${f.label.toLowerCase()}…`}
-                className="w-full bg-white/[0.03] border border-white/[0.07] text-slate-200 text-sm p-3 resize-none outline-none placeholder-slate-700 focus:border-violet-500/50 transition-colors font-sans"
+                className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm p-3 resize-none outline-none placeholder-slate-400 focus:border-violet-400 transition-colors font-sans"
                 style={{ borderRadius: 0 }}
               />
             </div>
@@ -412,7 +411,7 @@ function Messages({ messages, setMessages }) {
         <button
           onClick={save}
           disabled={saving || !dirty}
-          className="px-8 py-3 font-bold text-sm tracking-widest uppercase transition-all disabled:opacity-40"
+          className="px-8 py-3 font-bold text-sm tracking-widest uppercase transition-all disabled:opacity-40 text-white"
           style={{
             background: dirty
               ? "linear-gradient(135deg, #7c3aed, #6d28d9)"
@@ -452,13 +451,13 @@ function Messages({ messages, setMessages }) {
         </button>
 
         {dirty && !saving && (
-          <span className="text-amber-400 text-xs flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+          <span className="text-amber-600 text-xs flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
             Unsaved changes
           </span>
         )}
         {saveMsg === "success" && (
-          <span className="text-emerald-400 text-xs flex items-center gap-1.5">
+          <span className="text-emerald-600 text-xs flex items-center gap-1.5">
             <svg
               className="w-3.5 h-3.5"
               fill="none"
@@ -471,7 +470,7 @@ function Messages({ messages, setMessages }) {
           </span>
         )}
         {saveMsg === "error" && (
-          <span className="text-red-400 text-xs">
+          <span className="text-red-600 text-xs">
             Failed to save. Try again.
           </span>
         )}
@@ -493,19 +492,19 @@ function Activity({ recent }) {
 
   return (
     <div className="glass overflow-hidden">
-      <div className="px-6 py-4 border-b border-white/[0.06] flex items-center justify-between">
-        <h3 className="font-semibold text-slate-200">Recent DM Activity</h3>
-        <span className="text-xs text-slate-600">{recent.length} entries</span>
+      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 className="font-semibold text-slate-700">Recent DM Activity</h3>
+        <span className="text-xs text-slate-400">{recent.length} entries</span>
       </div>
       <div className="overflow-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-white/[0.06]">
+            <tr className="border-b border-slate-100">
               {["Username", "Trigger", "Sent", "Replied", "Follow-ups"].map(
                 (h) => (
                   <th
                     key={h}
-                    className="px-6 py-3 text-left text-[10px] font-semibold tracking-widest uppercase text-slate-600"
+                    className="px-6 py-3 text-left text-[10px] font-semibold tracking-widest uppercase text-slate-500"
                   >
                     {h}
                   </th>
@@ -518,7 +517,7 @@ function Activity({ recent }) {
               <tr>
                 <td
                   colSpan={5}
-                  className="px-6 py-12 text-center text-slate-600 text-sm"
+                  className="px-6 py-12 text-center text-slate-400 text-sm"
                 >
                   No DMs sent yet
                 </td>
@@ -527,20 +526,21 @@ function Activity({ recent }) {
               recent.map((u, i) => (
                 <tr
                   key={i}
-                  className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors"
+                  className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
                 >
                   <td className="px-6 py-3.5">
                     <div className="flex items-center gap-3">
                       <div
                         className="w-7 h-7 flex items-center justify-center text-xs font-bold shrink-0"
                         style={{
-                          background: "rgba(124,58,237,0.15)",
-                          border: "1px solid rgba(124,58,237,0.2)",
+                          background: "#ede9fe",
+                          border: "1px solid #ddd6fe",
+                          color: "#6d28d9",
                         }}
                       >
                         {u.username?.[0]?.toUpperCase() ?? "?"}
                       </div>
-                      <span className="text-slate-300 font-medium">
+                      <span className="text-slate-700 font-medium">
                         @{u.username}
                       </span>
                     </div>
@@ -551,14 +551,14 @@ function Activity({ recent }) {
                       style={
                         u.trigger === "follow"
                           ? {
-                              background: "rgba(124,58,237,0.15)",
-                              color: "#a78bfa",
-                              border: "1px solid rgba(124,58,237,0.25)",
+                              background: "#ede9fe",
+                              color: "#6d28d9",
+                              border: "1px solid #ddd6fe",
                             }
                           : {
-                              background: "rgba(6,182,212,0.12)",
-                              color: "#67e8f9",
-                              border: "1px solid rgba(6,182,212,0.25)",
+                              background: "#e0f2fe",
+                              color: "#0369a1",
+                              border: "1px solid #bae6fd",
                             }
                       }
                     >
@@ -571,10 +571,10 @@ function Activity({ recent }) {
                   <td className="px-6 py-3.5">
                     <div className="flex items-center gap-2">
                       <div
-                        className={`w-2 h-2 rounded-full ${u.replied ? "bg-emerald-400" : "bg-slate-700"}`}
+                        className={`w-2 h-2 rounded-full ${u.replied ? "bg-emerald-500" : "bg-slate-300"}`}
                       />
                       <span
-                        className={`text-xs ${u.replied ? "text-emerald-400" : "text-slate-600"}`}
+                        className={`text-xs ${u.replied ? "text-emerald-600" : "text-slate-400"}`}
                       >
                         {u.replied ? "Yes" : "No"}
                       </span>
@@ -588,11 +588,9 @@ function Activity({ recent }) {
                           className="w-4 h-4 flex items-center justify-center text-[9px] font-bold"
                           style={{
                             background:
-                              n < u.followups_sent
-                                ? "rgba(99,102,241,0.3)"
-                                : "rgba(255,255,255,0.04)",
-                            border: "1px solid rgba(255,255,255,0.05)",
-                            color: n < u.followups_sent ? "#a5b4fc" : "#475569",
+                              n < u.followups_sent ? "#eef2ff" : "#f1f5f9",
+                            border: `1px solid ${n < u.followups_sent ? "#c7d2fe" : "#e2e8f0"}`,
+                            color: n < u.followups_sent ? "#4338ca" : "#94a3b8",
                           }}
                         >
                           {n + 1}
@@ -725,25 +723,25 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="flex h-screen bg-[#07070f] bg-grid overflow-hidden">
+    <div className="flex h-screen bg-[#f4f6fb] bg-grid overflow-hidden">
       {/* Ambient blobs */}
       <div
         className="fixed top-0 left-0 w-[400px] h-[400px] pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%)",
           filter: "blur(60px)",
         }}
       />
 
       {/* ── Sidebar ─────────────────────────────────────────────────────── */}
-      <aside className="w-60 flex flex-col shrink-0 border-r border-white/[0.05] bg-white/[0.015] backdrop-blur-2xl relative z-10">
+      <aside className="w-60 flex flex-col shrink-0 border-r border-slate-200 bg-white relative z-10">
         {/* Logo */}
-        <div className="p-6 border-b border-white/[0.05]">
+        <div className="p-6 border-b border-slate-100">
           <h1 className="text-lg font-black tracking-[0.2em] gradient-text">
             VELOX BOT
           </h1>
-          <p className="text-[10px] text-slate-600 tracking-widest uppercase mt-1">
+          <p className="text-[10px] text-slate-400 tracking-widest uppercase mt-1">
             Control Panel
           </p>
           <div className="flex items-center gap-2 mt-3">
@@ -763,16 +761,15 @@ export default function DashboardPage() {
               className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-medium tracking-wide transition-all"
               style={{
                 borderRadius: 0,
-                background:
-                  tab === item.id ? "rgba(124,58,237,0.15)" : "transparent",
+                background: tab === item.id ? "#f5f3ff" : "transparent",
                 borderLeft:
                   tab === item.id
                     ? "2px solid #7c3aed"
                     : "2px solid transparent",
-                color: tab === item.id ? "#c4b5fd" : "#64748b",
+                color: tab === item.id ? "#5b21b6" : "#64748b",
               }}
             >
-              <span style={{ color: tab === item.id ? "#a78bfa" : "#475569" }}>
+              <span style={{ color: tab === item.id ? "#7c3aed" : "#94a3b8" }}>
                 {item.icon}
               </span>
               {item.label}
@@ -781,15 +778,15 @@ export default function DashboardPage() {
         </nav>
 
         {/* Bottom */}
-        <div className="p-4 border-t border-white/[0.05] space-y-2">
+        <div className="p-4 border-t border-slate-100 space-y-2">
           {lastRefresh && (
-            <p className="text-[9px] text-slate-700 text-center tracking-widest">
+            <p className="text-[9px] text-slate-400 text-center tracking-widest">
               REFRESHED {lastRefresh.toLocaleTimeString()}
             </p>
           )}
           <button
             onClick={logout}
-            className="w-full py-2 text-xs text-slate-600 hover:text-red-400 border border-white/[0.05] hover:border-red-400/30 transition-all tracking-widest uppercase"
+            className="w-full py-2 text-xs text-slate-500 hover:text-red-500 border border-slate-200 hover:border-red-300 transition-all tracking-widest uppercase"
             style={{ borderRadius: 0 }}
           >
             Log Out
@@ -803,14 +800,14 @@ export default function DashboardPage() {
           {/* Page Header */}
           <div className="mb-8 flex items-start justify-between">
             <div>
-              <h2 className="text-2xl font-black gradient-text tracking-wide">
+              <h2 className="text-2xl font-black text-slate-800 tracking-wide">
                 {tab === "overview"
                   ? "Analytics Overview"
                   : tab === "messages"
                     ? "Message Templates"
                     : "DM Activity Log"}
               </h2>
-              <p className="text-slate-600 text-xs mt-1 tracking-wide">
+              <p className="text-slate-500 text-xs mt-1 tracking-wide">
                 {tab === "overview"
                   ? "Real-time performance metrics for your bot"
                   : tab === "messages"
@@ -821,7 +818,7 @@ export default function DashboardPage() {
             {tab === "overview" && (
               <button
                 onClick={loadOverview}
-                className="flex items-center gap-2 px-4 py-2 text-xs text-slate-400 hover:text-violet-300 border border-white/[0.07] hover:border-violet-500/30 transition-all tracking-widest uppercase"
+                className="flex items-center gap-2 px-4 py-2 text-xs text-slate-500 hover:text-violet-700 border border-slate-200 hover:border-violet-300 transition-all tracking-widest uppercase"
                 style={{ borderRadius: 0 }}
               >
                 <svg
@@ -845,14 +842,14 @@ export default function DashboardPage() {
             className="mb-8 h-px w-full"
             style={{
               background:
-                "linear-gradient(90deg, rgba(124,58,237,0.4), rgba(6,182,212,0.2), transparent)",
+                "linear-gradient(90deg, #c4b5fd, #bae6fd, transparent)",
             }}
           />
 
           {/* Content */}
           {loading && tab === "overview" ? (
             <div className="flex items-center justify-center h-64">
-              <div className="flex items-center gap-3 text-slate-500 text-sm">
+              <div className="flex items-center gap-3 text-slate-400 text-sm">
                 <svg
                   className="w-5 h-5 animate-spin"
                   viewBox="0 0 24 24"

@@ -25,49 +25,47 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07070f] bg-grid flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Ambient blobs */}
+    <div
+      className="min-h-screen bg-grid flex items-center justify-center p-4 relative overflow-hidden"
+      style={{ backgroundColor: "#f4f6fb" }}
+    >
+      {/* Soft blobs */}
       <div
-        className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full"
+        className="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%)",
-          filter: "blur(40px)",
+            "radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 65%)",
         }}
       />
       <div
-        className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full"
+        className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%)",
-          filter: "blur(40px)",
+            "radial-gradient(circle, rgba(8,145,178,0.06) 0%, transparent 65%)",
         }}
       />
 
       {/* Card */}
       <div
-        className="glass w-full max-w-md p-10 relative z-10"
+        className="bg-white w-full max-w-md p-10 relative z-10"
         style={{
+          border: "1px solid #e2e8f0",
           boxShadow:
-            "0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)",
+            "0 8px 40px rgba(124,58,237,0.10), 0 2px 8px rgba(0,0,0,0.05)",
         }}
       >
-        {/* Icon */}
+        {/* Logo mark */}
         <div className="flex justify-center mb-8">
           <div
-            className="w-16 h-16 flex items-center justify-center"
-            style={{
-              background: "rgba(124,58,237,0.15)",
-              border: "1px solid rgba(124,58,237,0.3)",
-              boxShadow: "0 0 40px rgba(124,58,237,0.2)",
-            }}
+            className="w-14 h-14 flex items-center justify-center"
+            style={{ background: "linear-gradient(135deg, #7c3aed, #6d28d9)" }}
           >
             <svg
-              className="w-8 h-8 text-violet-400"
+              className="w-7 h-7 text-white"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
-              strokeWidth={1.5}
+              strokeWidth={1.8}
             >
               <path
                 strokeLinecap="square"
@@ -79,43 +77,43 @@ export default function LoginPage() {
         </div>
 
         {/* Title */}
-        <div className="text-center mb-10">
-          <h1 className="text-3xl font-black tracking-widest gradient-text mb-2">
+        <div className="text-center mb-8">
+          <h1 className="text-2xl font-black tracking-widest gradient-text mb-1">
             VELOX BOT
           </h1>
-          <p className="text-slate-500 text-xs tracking-[0.25em] uppercase">
-            Instagram Automation Control Panel
+          <p className="text-slate-400 text-xs tracking-[0.2em] uppercase">
+            Instagram Automation · Control Panel
           </p>
           <div
             className="mt-4 h-px w-full"
             style={{
               background:
-                "linear-gradient(90deg, transparent, rgba(124,58,237,0.5), transparent)",
+                "linear-gradient(90deg, transparent, #c4b5fd, transparent)",
             }}
           />
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-[10px] font-semibold tracking-[0.2em] text-slate-400 uppercase mb-2">
-              Access Code
+            <label className="block text-[11px] font-semibold tracking-[0.15em] text-slate-500 uppercase mb-2">
+              Access Password
             </label>
             <div className="relative">
               <input
                 type={show ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter access code"
+                placeholder="Enter your password"
                 required
                 autoFocus
-                className="w-full bg-white/[0.04] border border-white/10 text-white placeholder-slate-600 px-4 py-3 pr-12 text-sm font-mono outline-none focus:border-violet-500 focus:bg-violet-500/[0.05] transition-all"
+                className="w-full bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 px-4 py-3 pr-12 text-sm outline-none focus:border-violet-500 focus:bg-white focus:ring-2 focus:ring-violet-100 transition-all"
                 style={{ borderRadius: 0 }}
               />
               <button
                 type="button"
                 onClick={() => setShow((s) => !s)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-violet-600 transition-colors"
               >
                 {show ? (
                   <svg
@@ -151,7 +149,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 text-red-400 text-xs bg-red-500/10 border border-red-500/20 px-4 py-3">
+            <div className="flex items-center gap-2 text-red-600 text-xs bg-red-50 border border-red-200 px-4 py-3">
               <svg
                 className="w-4 h-4 shrink-0"
                 fill="none"
@@ -170,14 +168,11 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 font-bold text-sm tracking-[0.15em] uppercase transition-all disabled:opacity-50"
+            className="w-full py-3.5 text-white font-bold text-sm tracking-[0.12em] uppercase transition-all disabled:opacity-60"
             style={{
-              background: loading
-                ? "rgba(124,58,237,0.5)"
-                : "linear-gradient(135deg, #7c3aed, #6d28d9)",
+              background: "linear-gradient(135deg, #7c3aed, #6d28d9)",
               borderRadius: 0,
-              border: "1px solid rgba(124,58,237,0.5)",
-              boxShadow: loading ? "none" : "0 0 24px rgba(124,58,237,0.4)",
+              boxShadow: loading ? "none" : "0 4px 16px rgba(124,58,237,0.30)",
             }}
           >
             {loading ? (
@@ -193,7 +188,7 @@ export default function LoginPage() {
                     r="10"
                     stroke="currentColor"
                     strokeWidth="3"
-                    strokeOpacity="0.25"
+                    strokeOpacity="0.3"
                   />
                   <path
                     d="M12 2a10 10 0 0110 10"
@@ -210,7 +205,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-8 text-center text-[10px] text-slate-600 tracking-widest uppercase">
+        <p className="mt-8 text-center text-[10px] text-slate-400 tracking-widest uppercase">
           Velox Bot · Secure Dashboard
         </p>
       </div>
